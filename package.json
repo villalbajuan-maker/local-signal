@@ -2,7 +2,7 @@
   "name": "local-signal",
   "private": true,
   "version": "1.0.0",
-  "description": "Portfolio demo for an AI-assisted local content pipeline that curates RSS feeds into Airtable.",
+  "description": "Portfolio demo for a local newsletter content sourcing engine that curates community sources into Airtable.",
   "type": "module",
   "scripts": {
     "dev": "vite",

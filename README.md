@@ -1,8 +1,23 @@
 # LocalSignal
 
-LocalSignal is a portfolio demo for an AI-assisted local content pipeline. It collects RSS items from Lebanon, Pennsylvania news sources, filters them by local relevance, balances the final selection by category and tone, generates editorial summaries, and stages the output in Airtable for human review.
+LocalSignal is a portfolio demo for a local newsletter content sourcing engine. It was built in response to a client brief for a weekly Beehiiv newsletter serving a 130,000+ member community.
 
-The project was built as a compact client demo: small enough to understand quickly, but complete enough to show the full workflow from source ingestion to editorial output.
+The system collects local RSS items, filters them by relevance, deduplicates repeated stories, tags each item by category, generates editorial summaries and hooks, and stages everything in Airtable for human review.
+
+The goal is simple: reduce the weekly manual research burden while keeping an editor or assistant in control of the final newsletter.
+
+## Client Brief
+
+The original request was for a content sourcing engine that could:
+
+- Pull from 5-10 RSS feeds, public events calendars, and recurring community sources
+- Send all items into Airtable
+- Deduplicate stories before review
+- Tag items as news, sports, events, business, or government
+- Create a "for review" workflow for an assistant
+- Optionally generate a short summary and suggested hook with an AI API
+- Be documented clearly enough for a non-technical team to manage
+- Be reusable for additional counties later
 
 ## What it demonstrates
 
@@ -12,6 +27,7 @@ The project was built as a compact client demo: small enough to understand quick
 - Airtable insertion with duplicate checks
 - A polished React dashboard for triggering and visualizing the pipeline
 - Portfolio-friendly demo mode when private backend credentials are not configured
+- Plain-English documentation for handoff and future replication
 
 ## Tech stack
 
@@ -22,6 +38,14 @@ The project was built as a compact client demo: small enough to understand quick
 - Supabase Edge Functions
 - OpenAI API
 - Airtable API
+
+## Product Decisions
+
+This demo uses a small custom pipeline instead of a no-code automation chain because the requested workflow depends on editorial rules: locality scoring, duplicate detection, category balance, and tone balance. Those decisions are easier to test, explain, and replicate when they live in one documented function.
+
+Airtable remains the operational source of truth because it gives a non-technical assistant a familiar review queue. The AI step is deliberately limited to summary and hook generation; story selection still belongs to the human editorial workflow.
+
+The same pattern can be replicated for another county by changing the source list, locality rules, category targets, and Airtable base.
 
 ## Getting started
 
@@ -62,7 +86,7 @@ npm run typecheck  # Run TypeScript checks
 
 ```mermaid
 flowchart LR
-  A[RSS sources] --> B[Supabase Edge Function]
+  A[Local sources] --> B[Supabase Edge Function]
   B --> C[Relevance filter]
   C --> D[Deduplication and scoring]
   D --> E[Balanced selection]
@@ -71,6 +95,10 @@ flowchart LR
   G --> H[React dashboard]
 ```
 
-## Notes
+## Handoff Docs
+
+- [System overview](./docs/SYSTEM_OVERVIEW.md)
+
+## Portfolio Notes
 
 This repo intentionally keeps the implementation compact. The emphasis is on showing product judgment, a clear workflow, and a polished end-to-end demo rather than over-engineering a small automation.
